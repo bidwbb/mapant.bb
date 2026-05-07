@@ -1,3 +1,6 @@
+# Test runs (may contain copyrighted maps, large LIDAR files, KP output)
+test-runs/
+
 # LIDAR data (large binary files)
 *.laz
 *.las
@@ -17,9 +20,50 @@ data/
 
 # OS files
 Thumbs.db
+Desktop.ini
 .DS_Store
+._*
+ehthumbs.db
 
-# Editor files
+# Editor / IDE files
 *.swp
 *.swo
 *~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+*.egg
+
+# Conda
+.conda/
+
+# Node (if any tooling)
+node_modules/
+
+# Archives and binaries
+*.zip
+*.tar.gz
+*.7z
+*.exe
+
+# Logs
+*.log
+
+# Geospatial intermediates
+*.tif
+*.tiff
+*.img
+*.prj
+*.shx
+*.dbf
+*.cpg
+*.lax
