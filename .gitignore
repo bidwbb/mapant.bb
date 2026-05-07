@@ -1,0 +1,25 @@
+# LIDAR data (large binary files)
+*.laz
+*.las
+*.xyz
+
+# KP output
+*.png
+*.pgw
+*.dxf
+output/
+
+# KP temp files
+temp/
+
+# Data directories (too large for git)
+data/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
