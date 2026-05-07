@@ -31,6 +31,15 @@
 - [ ] Build tile pyramid generation from KP/Cassini output
 - [ ] Explore contributing to MapAnt USA pilot
 
+## Phase 5: Town-Level GIS Automation (Massachusetts)
+- [ ] Research MassGIS town-level data: formats, feature classes, download methods
+- [ ] Survey a few towns' GIS data to catalog schema differences (e.g., sidewalks as linear vs. area features, paved surface subtypes)
+- [ ] Design a "town adapter" config format that maps each town's GIS feature classes to a common orienteering schema (ISOM symbols: paved area, trail, building, fence, water, etc.)
+- [ ] Build a pipeline: download town GIS → normalize via adapter config → convert to shapefiles → overlay on LIDAR in KP/Cassini
+- [ ] Create adapter configs for initial pilot towns
+- [ ] Look for patterns across towns (shared GIS vendors/schemas) to reduce per-town effort
+- [ ] Document the orienteering-symbol mapping decisions (which GIS features → which ISOM symbols)
+
 ## Notes
 - KP can batch-process multiple LAZ files in a directory — may not need to merge before running
 - USGS 3DEP is the primary data source for inland US areas
