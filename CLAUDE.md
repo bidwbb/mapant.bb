@@ -12,6 +12,8 @@ This repo supports generating orienteering maps from LIDAR data using Karttapull
 - **3DEP** — USGS 3D Elevation Program, primary US LIDAR source
 - **OOM** — OpenOrienteering Mapper, open-source orienteering map editor
 - **DXF** — vector output format from KP, importable into OOM/OCAD
+- **MapAnt** — national-scale automated orienteering map projects using KP (https://mapant.net/)
+- **OUSA** — Orienteering USA, running a MapAnt USA pilot project
 
 ## Tools
 

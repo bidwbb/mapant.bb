@@ -25,5 +25,6 @@ KP automatically produces orienteering training maps (contours, vegetation densi
 
 - [ABOUT-KP.md](ABOUT-KP.md) — Karttapullautin overview and version comparison
 - [ABOUT-LIDAR.md](ABOUT-LIDAR.md) — LIDAR data sources and preprocessing guide
+- [ABOUT-MAPANT.md](ABOUT-MAPANT.md) — How MapAnt creates national-scale maps automatically
 - [PLAN.md](PLAN.md) — Project plan and next steps
 - [CLAUDE.md](CLAUDE.md) — AI assistant context for this project
