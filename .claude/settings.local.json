@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.routegadget.net)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:www.attackpoint.org)",
+      "WebFetch(domain:orienteeringbc.ca)",
+      "PowerShell(git init)",
+      "WebFetch(domain:mapant.fi)",
+      "WebFetch(domain:mapant.net)",
+      "WebFetch(domain:ica-abs.copernicus.org)",
+      "WebFetch(domain:www.mapant.us)",
+      "WebFetch(domain:tmsw.no)",
+      "WebFetch(domain:orienteeringusa.org)",
+      "WebFetch(domain:mapant.no)",
+      "WebFetch(domain:news.worldofo.com)",
+      "WebFetch(domain:www.ocad.com)",
+      "WebFetch(domain:www.orienteering.org.nz)",
+      "WebFetch(domain:routegadget.net)",
+      "WebFetch(domain:cassini-map.com)",
+      "Bash(gh api *)",
+      "WebFetch(domain:mapant.fr)"
+    ]
+  }
+}

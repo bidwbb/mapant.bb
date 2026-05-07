@@ -120,12 +120,29 @@ Web tile server: WMTS/WMS served via Leaflet.js frontend
 - **Coverage:** ~25% of NZ as of 2022, expanding via volunteer processing
 - **Started during 2020 COVID lockdown**
 
+### Luxembourg
+- **GitHub:** https://github.com/jgaffuri/mapantLU
+- **Tools:** KP, Java-based pipeline
+- **LIDAR source:** ACT 2019 Luxembourg LIDAR data
+
+### Bavaria (Germany)
+- **GitHub:** https://github.com/grst/mapant-bayern/
+- **Tools:** KP + GDAL + GNU Parallel
+- **LIDAR source:** Geoportal Bayern (CC-BY-4.0) + OpenStreetMap
+- **Status:** Proof-of-concept for the Allgäu region
+
 ### USA (Pilot)
 - **URL:** https://www.mapant.us
 - **LIDAR source:** USGS 3DEP
 - **Status:** Pilot project by Orienteering USA (OUSA)
 - **OUSA ran an "O Forum" in April 2026** on orienteering basemap creation, with mapper Jon Torrance demonstrating Terje Mathisen's basemap tools
 - **Reference:** https://orienteeringusa.org/2026/04/april-o-forum-orienteering-basemap-creation/
+
+## Related Tools
+
+### Garmin MapAnt Viewer
+- **GitHub:** https://github.com/trygveasp/mapant
+- Python tool that converts MapAnt PNG + world file (.pgw) into Garmin CustomMap KMZ files for viewing on Garmin GPS devices
 
 ## Two Models for Distributed Processing
 
@@ -136,8 +153,12 @@ Web tile server: WMTS/WMS served via Leaflet.js frontend
 ## Key References
 
 - Terje Mathisen's basemap generation guide: http://tmsw.no/mapping/basemap_generation.html
+- Cassini — What and Why: https://cassini-map.com/what-and-why/
 - MapAnt Spain ICA paper: https://ica-abs.copernicus.org/articles/3/136/2021/ica-abs-3-136-2021.pdf
 - French mapant-scripts: https://github.com/NicoRio42/mapant-scripts
-- Spanish MapantES: https://github.com/manudona92/MapantES
+- Spanish MapantES ([English README](https://github.com/manudona92/MapantES/blob/main/README_ENG.md)): https://github.com/manudona92/MapantES
+- Luxembourg mapantLU: https://github.com/jgaffuri/mapantLU
+- Bavaria mapant-bayern: https://github.com/grst/mapant-bayern/
+- Garmin viewer: https://github.com/trygveasp/mapant
 - KP vegetation mapping guide: http://www.routegadget.net/karttapullautin/greenmapping.pdf
 - OUSA basemap forum: https://orienteeringusa.org/2026/04/april-o-forum-orienteering-basemap-creation/

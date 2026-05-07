@@ -69,8 +69,52 @@ cargo build --release
 RUSTFLAGS="-C target-cpu=native" cargo build --release
 ```
 
+## Cassini — An Alternative to KP
+
+[Cassini](https://cassini-map.com/) is a newer open-source tool (also written in Rust) created by **Nicolas Rio** as the rendering engine for [MapAnt France](https://mapant.fr). It is explicitly inspired by KP and Terje Mathisen's pipeline but takes a different architectural approach.
+
+- **GitHub:** https://github.com/NicoRio42/cassini
+- **Website:** https://cassini-map.com/what-and-why/
+- **License:** GPL-3.0
+- **Latest release:** v0.16.0 (Feb 2026), 37 total releases
+- **Status:** Self-described as "very early stage and still experimental"
+
+### Key Architectural Difference: Tile Edge Handling
+
+In KP, avoiding edge artifacts between tiles requires reading neighboring LIDAR tiles as a buffer zone — meaning each LIDAR point gets read 10+ times across overlapping tile processes. This is the classic approach used by all KP-based MapAnt projects.
+
+Cassini uses a **two-step pipeline**:
+1. **Step 1:** Process all LIDAR tiles once via PDAL, generating intermediary raster files (DEMs and vegetation density)
+2. **Step 2:** Render the final map from those rasters, with buffering applied at the raster stage
+
+Since rasters are much smaller and faster to read than raw LIDAR, this dramatically reduces processing time for large areas. Each LIDAR point is read only once.
+
+### KP vs. Cassini Comparison
+
+| Aspect | KP | Cassini |
+|--------|-----|---------|
+| Dependencies | **None** — single binary | Requires PDAL + GDAL (via Docker or Conda) |
+| Windows setup | Download and run | Docker recommended (Conda unstable on Windows) |
+| Maturity | Mature, 92 releases, battle-tested | Experimental, 37 releases, evolving API |
+| User community | Large, extensive docs/tutorials | Small, primarily French orienteering community |
+| Tile edge handling | Buffer overlap (reads each point 10+ times) | Two-step raster approach (reads each point once) |
+| Large-area speed | Slower due to point re-reading | Faster for national-scale batch processing |
+| Re-rendering | Must re-process LIDAR | Can re-render from cached rasters without re-processing LIDAR |
+| Output | PNG + DXF vectors | PNG + world files (no DXF) |
+| Used by | MapAnt Finland, Norway, Spain, Estonia, NZ, Luxembourg, Bavaria | MapAnt France |
+
+### Which to Use?
+
+**For getting started and single-area maps: Use KP.** It's a single binary download, mature, well-documented, and produces both raster and vector output. The DXF output lets you refine maps in OCAD or OpenOrienteering Mapper.
+
+**For national-scale batch processing: Cassini may be worth evaluating** once it matures, especially if you're processing hundreds of km². The two-step architecture is genuinely more efficient at scale. But it's still experimental, lacks DXF output, and requires Docker on Windows.
+
+**Community consensus:** There are no direct quality comparisons in English-language orienteering forums yet. Cassini's creator notes that automated maps "do not replace the work of a true cartographer" — which is equally true of KP output. Both produce base maps that benefit from manual cartographic refinement.
+
 ## Resources
 
 - [Vegetation mapping guide (PDF)](http://www.routegadget.net/karttapullautin/greenmapping.pdf)
 - [Attackpoint discussion threads](http://www.attackpoint.org/discussionthread.jsp/message_1467929)
 - [Orienteering BC basemap guide](https://orienteeringbc.ca/basemap-generation/)
+- [Cassini — What and Why](https://cassini-map.com/what-and-why/)
+- [Cassini tutorial (French)](https://mapant.fr/blog/cassini-pour-les-nuls)

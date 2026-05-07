@@ -2,7 +2,7 @@
 
 ## Project
 
-This repo supports generating orienteering maps from LIDAR data using Karttapullautin (KP).
+**mapant.bb** — generating orienteering maps from LIDAR data using Karttapullautin (KP) and potentially Cassini. User has an OCAD license.
 
 ## Key Terms
 
@@ -14,12 +14,15 @@ This repo supports generating orienteering maps from LIDAR data using Karttapull
 - **DXF** — vector output format from KP, importable into OOM/OCAD
 - **MapAnt** — national-scale automated orienteering map projects using KP (https://mapant.net/)
 - **OUSA** — Orienteering USA, running a MapAnt USA pilot project
+- **Cassini** — alternative to KP, uses PDAL, better tile-edge handling, powers mapant.fr
 
 ## Tools
 
 - **Karttapullautin** (Rust): `pullauta` binary from https://github.com/karttapullautin/karttapullautin/releases
-- **LAStools**: `lasinfo`, `las2las`, `lasmerge`, `las2txt` (free/open-source subset)
-- **PDAL**: open-source alternative for reprojection and merging (`conda install -c conda-forge pdal`)
+- **Cassini** (Rust): https://github.com/NicoRio42/cassini — requires PDAL+GDAL via Docker or Conda
+- **LAStools**: `lasinfo`, `las2las`, `lasmerge`, `las2txt` (free/open-source subset). User willing to license.
+- **PDAL**: open-source point cloud processing (`conda install -c conda-forge pdal`)
+- **OCAD**: user has a license for this commercial orienteering map editor
 
 ## Conventions
 
